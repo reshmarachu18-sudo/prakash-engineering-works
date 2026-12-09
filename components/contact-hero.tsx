@@ -217,7 +217,7 @@ export default function ContactHero() {
 
                     <h1 className="contact-hero-reveal max-w-[750px] text-[42px] font-medium leading-[1.12] tracking-[-0.045em] sm:text-[56px] lg:text-[70px] xl:text-[86px]">
 
-                        Let's build
+                        Let&apos;s build
                         <span className="block">
                             something
                         </span>

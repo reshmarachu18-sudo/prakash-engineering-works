@@ -115,39 +115,6 @@ export default function ContactPage() {
       "(prefers-reduced-motion: no-preference)",
       () => {
         const context = gsap.context(() => {
-          /* BANNER IMAGE */
-
-          gsap.fromTo(
-            ".contact-banner-image",
-            {
-              scale: 1.08,
-            },
-            {
-              scale: 1,
-              duration: 2,
-              ease: "power3.out",
-              clearProps: "transform",
-            }
-          );
-
-          /* BANNER CONTENT */
-
-          gsap.fromTo(
-            ".contact-hero-text",
-            {
-              opacity: 0,
-              y: 35,
-            },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 1,
-              stagger: 0.15,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-            }
-          );
-
           /* CONTACT INFORMATION */
 
           gsap.fromTo(
@@ -304,7 +271,7 @@ export default function ContactPage() {
 
             <h2 className="contact-info max-w-[500px] text-[34px] font-medium leading-[1.2] tracking-[-0.035em] sm:text-[42px] lg:text-[52px]">
 
-              Let's build something together.
+              Let&apos;s build something together.
 
             </h2>
 

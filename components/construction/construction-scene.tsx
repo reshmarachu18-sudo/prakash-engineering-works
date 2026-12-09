@@ -5,7 +5,6 @@ import { Suspense, useRef } from "react";
 import {
     Canvas,
     useFrame,
-    useThree,
 } from "@react-three/fiber";
 
 import {
@@ -30,13 +29,12 @@ type SceneProps = {
 function CameraController({
     progress,
 }: SceneProps) {
-    const { camera, pointer, size } = useThree();
-
     const target = useRef(
         new THREE.Vector3(0, 7, 0)
     );
 
-    useFrame((_, delta) => {
+    useFrame((state, delta) => {
+        const { camera, pointer, size } = state;
         const mobile = size.width < 768;
 
         const aspect = size.width / size.height;

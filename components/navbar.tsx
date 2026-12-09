@@ -18,12 +18,14 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
   // CLOSE MOBILE MENU WHEN PAGE CHANGES
 
-  useEffect(() => {
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMenuOpen(false);
-  }, [pathname]);
+  }
 
   // CLOSE MOBILE MENU USING ESCAPE KEY
 

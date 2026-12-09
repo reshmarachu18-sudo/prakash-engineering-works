@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Inter } from "next/font/google";
 import gsap from "gsap";
 
@@ -75,14 +75,18 @@ function FooterLinks({
   );
 }
 
+const emptySubscribe = () => () => {};
+const getClientYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
 
-  const [year, setYear] = useState(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = useSyncExternalStore(
+    emptySubscribe,
+    getClientYear,
+    getServerYear
+  );
 
   // ==========================================
   // GSAP SCROLL ANIMATIONS
