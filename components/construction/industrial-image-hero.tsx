@@ -87,8 +87,13 @@ export default function IndustrialImageHero() {
         const heroContent = content;
         const context = ctx;
 
+        const mobileMedia = window.matchMedia(
+            "(max-width: 767px)"
+        );
+
         let disposed = false;
         let currentProgress = 0;
+        let contentRevealed = false;
 
         let images: HTMLImageElement[] = [];
 
@@ -112,6 +117,23 @@ export default function IndustrialImageHero() {
                 "--construction-nav-height",
                 `${navbarHeight}px`
             );
+        }
+
+        // ======================================
+        // RESPONSIVE CONTENT VISIBILITY
+        // ======================================
+
+        function updateContentVisibility() {
+            const shouldShow =
+                mobileMedia.matches || contentRevealed;
+
+            heroContent.inert = !shouldShow;
+
+            gsap.set(heroContent, {
+                autoAlpha: shouldShow ? 1 : 0,
+                y: shouldShow ? 0 : 25,
+                pointerEvents: shouldShow ? "auto" : "none",
+            });
         }
 
         // ======================================
@@ -165,14 +187,10 @@ export default function IndustrialImageHero() {
             const imageWidth = image.naturalWidth;
             const imageHeight = image.naturalHeight;
 
-            const isMobile = window.matchMedia(
-                "(max-width: 767px)"
-            ).matches;
+            // Mobile: complete image without cropping.
+            // Desktop: original full-screen cover layout.
 
-            // Mobile: contain the complete image.
-            // Desktop: preserve the original cover layout.
-
-            const scale = isMobile
+            const scale = mobileMedia.matches
                 ? Math.min(
                     width / imageWidth,
                     height / imageHeight
@@ -271,6 +289,8 @@ export default function IndustrialImageHero() {
         // ======================================
 
         function showFinalContent() {
+            contentRevealed = true;
+
             heroContent.inert = false;
 
             gsap.set(heroContent, {
@@ -309,13 +329,11 @@ export default function IndustrialImageHero() {
             try {
                 updateNavbarHeight();
 
-                gsap.set(heroContent, {
-                    autoAlpha: 0,
-                    y: 25,
-                    pointerEvents: "none",
-                });
+                // Mobile content appears immediately.
+                // Desktop content remains hidden until
+                // the construction animation finishes.
 
-                heroContent.inert = true;
+                updateContentVisibility();
 
                 const reducedMotion = window.matchMedia(
                     "(prefers-reduced-motion: reduce)"
@@ -384,23 +402,35 @@ export default function IndustrialImageHero() {
                     duration: FINAL_BUILDING_HOLD,
                 });
 
-                // Reveal hero content.
+                // Reveal desktop content.
+                // Mobile content is already visible.
 
-                timeline.to(heroContent, {
-                    autoAlpha: 1,
-                    y: 0,
-                    duration: CONTENT_DURATION,
-                    ease: "power3.out",
+                timeline.call(() => {
+                    if (disposed) return;
 
-                    onComplete: () => {
-                        if (disposed) return;
+                    contentRevealed = true;
 
-                        heroContent.inert = false;
+                    if (mobileMedia.matches) {
+                        showFinalContent();
+                        return;
+                    }
 
-                        gsap.set(heroContent, {
-                            pointerEvents: "auto",
-                        });
-                    },
+                    gsap.to(heroContent, {
+                        autoAlpha: 1,
+                        y: 0,
+                        duration: CONTENT_DURATION,
+                        ease: "power3.out",
+
+                        onComplete: () => {
+                            if (disposed) return;
+
+                            heroContent.inert = false;
+
+                            gsap.set(heroContent, {
+                                pointerEvents: "auto",
+                            });
+                        },
+                    });
                 });
 
                 // Start animation automatically.
@@ -437,6 +467,13 @@ export default function IndustrialImageHero() {
             resizeCanvas();
         }
 
+        function handleBreakpointChange() {
+            gsap.killTweensOf(heroContent);
+
+            updateContentVisibility();
+            handleResize();
+        }
+
         const resizeObserver = new ResizeObserver(
             handleResize
         );
@@ -453,6 +490,11 @@ export default function IndustrialImageHero() {
         window.addEventListener(
             "resize",
             handleResize
+        );
+
+        mobileMedia.addEventListener(
+            "change",
+            handleBreakpointChange
         );
 
         initialise();
@@ -474,6 +516,11 @@ export default function IndustrialImageHero() {
             window.removeEventListener(
                 "resize",
                 handleResize
+            );
+
+            mobileMedia.removeEventListener(
+                "change",
+                handleBreakpointChange
             );
 
             gsap.killTweensOf(animation);
@@ -525,7 +572,7 @@ export default function IndustrialImageHero() {
 
             <div
                 ref={contentRef}
-                className="invisible relative z-10 w-full min-w-0 px-5 py-6 opacity-0 sm:px-8 md:absolute md:inset-x-0 md:bottom-0 md:py-0 md:pb-8 lg:px-14 lg:pb-12"
+                className="visible relative z-10 w-full min-w-0 px-5 py-6 opacity-100 sm:px-8 md:invisible md:absolute md:inset-x-0 md:bottom-0 md:py-0 md:pb-8 md:opacity-0 lg:px-14 lg:pb-12"
             >
 
                 <div className="mx-auto w-full max-w-[1440px]">
