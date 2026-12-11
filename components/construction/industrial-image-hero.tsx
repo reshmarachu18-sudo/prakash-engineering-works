@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -145,10 +144,10 @@ export default function IndustrialImageHero() {
         }
 
         // ======================================
-        // DRAW CONSTRUCTION IMAGE
+        // RESPONSIVE IMAGE DRAWING
         // ======================================
 
-        function drawImageCover(
+        function drawConstructionImage(
             image: HTMLImageElement,
             opacity = 1
         ) {
@@ -166,10 +165,22 @@ export default function IndustrialImageHero() {
             const imageWidth = image.naturalWidth;
             const imageHeight = image.naturalHeight;
 
-            const scale = Math.max(
-                width / imageWidth,
-                height / imageHeight
-            );
+            const isMobile = window.matchMedia(
+                "(max-width: 767px)"
+            ).matches;
+
+            // Mobile: contain the complete image.
+            // Desktop: preserve the original cover layout.
+
+            const scale = isMobile
+                ? Math.min(
+                    width / imageWidth,
+                    height / imageHeight
+                )
+                : Math.max(
+                    width / imageWidth,
+                    height / imageHeight
+                );
 
             const drawWidth = imageWidth * scale;
             const drawHeight = imageHeight * scale;
@@ -230,7 +241,16 @@ export default function IndustrialImageHero() {
                 heroCanvas.height
             );
 
-            drawImageCover(currentImage, 1);
+            context.fillStyle = "#e9edf0";
+
+            context.fillRect(
+                0,
+                0,
+                heroCanvas.width,
+                heroCanvas.height
+            );
+
+            drawConstructionImage(currentImage, 1);
 
             if (
                 nextIndex !== currentIndex &&
@@ -239,7 +259,7 @@ export default function IndustrialImageHero() {
                 const easedBlend =
                     blend * blend * (3 - 2 * blend);
 
-                drawImageCover(
+                drawConstructionImage(
                     nextImage,
                     easedBlend
                 );
@@ -301,14 +321,12 @@ export default function IndustrialImageHero() {
                     "(prefers-reduced-motion: reduce)"
                 ).matches;
 
-                // Static version for reduced motion.
-
                 if (reducedMotion) {
                     showFinalContent();
                     return;
                 }
 
-                // Load the foundation image first.
+                // Load foundation image.
 
                 const firstImage = await preloadImage(
                     constructionImages[0].src
@@ -338,7 +356,7 @@ export default function IndustrialImageHero() {
 
                 resizeCanvas();
 
-                // Create automatic playback timeline.
+                // Create animation timeline.
 
                 timeline = gsap.timeline({
                     paused: true,
@@ -360,13 +378,13 @@ export default function IndustrialImageHero() {
                     },
                 });
 
-                // Hold the completed building.
+                // Hold completed building.
 
                 timeline.to({}, {
                     duration: FINAL_BUILDING_HOLD,
                 });
 
-                // Reveal final content.
+                // Reveal hero content.
 
                 timeline.to(heroContent, {
                     autoAlpha: 1,
@@ -385,7 +403,7 @@ export default function IndustrialImageHero() {
                     },
                 });
 
-                // Start automatically without scrolling.
+                // Start animation automatically.
 
                 timeline.play(0);
 
@@ -424,6 +442,7 @@ export default function IndustrialImageHero() {
         );
 
         resizeObserver.observe(heroSection);
+        resizeObserver.observe(heroCanvas);
 
         const navbar = document.querySelector("nav");
 
@@ -462,58 +481,60 @@ export default function IndustrialImageHero() {
 
             images = [];
         };
+
     }, []);
 
     // ========================================
-    // HERO DESIGN
+    // RESPONSIVE HERO DESIGN
     // ========================================
 
     return (
         <section
             ref={sectionRef}
             aria-label="Industrial construction showcase"
-            className={`${inter.className} relative isolate w-full overflow-hidden bg-[#e9edf0] antialiased`}
-            style={{
-                height:
-                    "calc(100svh - var(--construction-nav-height, 64px))",
-                minHeight: "500px",
-            }}
+            className={`${inter.className} relative isolate w-full min-w-0 overflow-hidden bg-white antialiased md:h-[calc(100svh-var(--construction-nav-height,64px))] md:min-h-[500px] md:bg-[#e9edf0]`}
         >
 
-            {/* COMPLETED BUILDING BACKGROUND */}
+            {/* CONSTRUCTION IMAGE AREA */}
 
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                    backgroundImage:
-                        "url('/industrial-construction-images/07-completed-building.png')",
-                }}
-            />
+            <div className="relative aspect-video w-full overflow-hidden bg-[#e9edf0] md:absolute md:inset-0 md:aspect-auto md:h-full">
 
-            {/* CONSTRUCTION ANIMATION */}
+                {/* COMPLETED BUILDING BACKGROUND */}
 
-            <canvas
-                ref={canvasRef}
-                role="img"
-                aria-label="Industrial building construction from foundation to completion"
-                className="absolute inset-0 block h-full w-full"
-            />
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-contain bg-center bg-no-repeat md:bg-cover"
+                    style={{
+                        backgroundImage:
+                            "url('/industrial-construction-images/07-completed-building.png')",
+                    }}
+                />
+
+                {/* CONSTRUCTION ANIMATION */}
+
+                <canvas
+                    ref={canvasRef}
+                    role="img"
+                    aria-label="Industrial building construction from foundation to completion"
+                    className="absolute inset-0 block h-full w-full"
+                />
+
+            </div>
 
             {/* FINAL HERO CONTENT */}
 
             <div
                 ref={contentRef}
-                className="invisible absolute inset-x-0 bottom-0 z-10 px-5 pb-6 opacity-0 sm:px-8 sm:pb-8 lg:px-14 lg:pb-12"
+                className="invisible relative z-10 w-full min-w-0 px-5 py-6 opacity-0 sm:px-8 md:absolute md:inset-x-0 md:bottom-0 md:py-0 md:pb-8 lg:px-14 lg:pb-12"
             >
 
-                <div className="mx-auto max-w-[1440px]">
+                <div className="mx-auto w-full max-w-[1440px]">
 
-                    <div className="max-w-[650px] bg-white p-6 text-[#0b1d35] sm:p-8 lg:p-10">
+                    <div className="w-full min-w-0 max-w-[650px] bg-white text-[#0b1d35] md:p-8 lg:p-10">
 
                         {/* COMPANY NAME */}
 
-                        <p className="mb-4 text-[13px] font-medium leading-[1.5] tracking-normal text-[#475569] sm:text-[14px]">
+                        <p className="mb-3 text-[12px] font-medium leading-[1.5] tracking-normal text-[#475569] sm:text-[14px] md:mb-4">
 
                             Prakash Engineering Works
 
@@ -521,7 +542,7 @@ export default function IndustrialImageHero() {
 
                         {/* MAIN HEADING */}
 
-                        <h1 className="mb-5 text-[30px] font-medium leading-[1.2] tracking-normal text-[#0b1d35] sm:text-[38px] lg:text-[48px]">
+                        <h1 className="mb-4 break-words text-[28px] font-medium leading-[1.2] tracking-normal text-[#0b1d35] sm:text-[32px] md:mb-5 md:text-[38px] lg:text-[48px]">
 
                             Engineering Excellence.
 
@@ -535,7 +556,7 @@ export default function IndustrialImageHero() {
 
                         {/* DESCRIPTION */}
 
-                        <p className="mb-7 max-w-[520px] text-[15px] font-normal leading-[1.8] tracking-normal text-[#475569] sm:text-[16px]">
+                        <p className="mb-5 max-w-[520px] text-[14px] font-normal leading-[1.8] tracking-normal text-[#475569] md:mb-7 md:text-[16px]">
 
                             Precision engineering, expert fabrication
                             and roofing solutions built for lasting
@@ -545,11 +566,11 @@ export default function IndustrialImageHero() {
 
                         {/* CTA BUTTONS */}
 
-                        <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex w-full flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap md:items-center">
 
                             <Link
                                 href="/contact"
-                                className="inline-flex min-h-[48px] items-center justify-center bg-[#0b1d35] px-6 py-3 text-[14px] font-medium leading-normal tracking-normal text-white transition-colors duration-300 hover:bg-[#243c59]"
+                                className="inline-flex min-h-[46px] w-full items-center justify-center bg-[#0b1d35] px-5 py-3 text-center text-[14px] font-medium leading-normal tracking-normal text-white transition-colors duration-300 hover:bg-[#243c59] min-[480px]:w-auto md:min-h-[48px] md:px-6"
                             >
 
                                 Get a Roof Estimate
@@ -558,7 +579,7 @@ export default function IndustrialImageHero() {
 
                             <Link
                                 href="/projects"
-                                className="inline-flex min-h-[48px] items-center justify-center border border-[#0b1d35] bg-white px-6 py-3 text-[14px] font-medium leading-normal tracking-normal text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white"
+                                className="inline-flex min-h-[46px] w-full items-center justify-center border border-[#0b1d35] bg-white px-5 py-3 text-center text-[14px] font-medium leading-normal tracking-normal text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white min-[480px]:w-auto md:min-h-[48px] md:px-6"
                             >
 
                                 View Our Projects
