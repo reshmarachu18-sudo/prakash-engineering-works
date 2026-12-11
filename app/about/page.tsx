@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -6,8 +5,17 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import TeamHero from "@/components/team-hero";
 
+import {
+  BadgeCheck,
+  DraftingCompass,
+  Handshake,
+  ShieldCheck,
+  Users,
+  Ruler,
+  BrickWall,
+  HeartHandshake,
+} from "lucide-react";
 const statistics = [
   {
     value: 10,
@@ -45,54 +53,61 @@ const expertise = [
 const principles = [
   {
     number: "01",
+    icon: BadgeCheck,
     title: "Quality First",
     description:
       "We focus on quality materials and careful workmanship throughout every stage of a project.",
   },
   {
     number: "02",
+    icon: DraftingCompass,
     title: "Precision Engineering",
     description:
       "Attention to detail helps us deliver practical, accurate and dependable fabrication solutions.",
   },
   {
     number: "03",
+    icon: Handshake,
     title: "Reliable Service",
     description:
       "We work towards dependable project execution and clear communication with our customers.",
   },
   {
     number: "04",
+    icon: ShieldCheck,
     title: "Safety Matters",
     description:
       "We recognise the importance of safe working practices during fabrication and installation.",
   },
   {
     number: "05",
+    icon: Users,
     title: "People First",
     description:
       "Our skilled team brings dedication, practical knowledge and craftsmanship to every project.",
   },
   {
     number: "06",
+    icon: Ruler,
     title: "Practical Design",
     description:
       "We develop engineering solutions that balance functionality, strength and appearance.",
   },
   {
     number: "07",
+    icon: BrickWall,
     title: "Built for Durability",
     description:
       "Our approach prioritises durable materials and structures designed for lasting performance.",
   },
   {
     number: "08",
+    icon: HeartHandshake,
     title: "Customer Commitment",
     description:
       "We aim to understand customer requirements and deliver solutions that meet their expectations.",
   },
 ];
-
 export default function AboutPage() {
   const pageRef = useRef<HTMLElement>(null);
   const statisticsRef = useRef<HTMLDivElement>(null);
@@ -293,8 +308,6 @@ export default function AboutPage() {
         cancelAnimationFrame(refreshFrame);
         ctx.revert();
 
-        // Restore final values when animation is disabled.
-
         statisticsSection
           .querySelectorAll<HTMLElement>(".stat-counter")
           .forEach((element) => {
@@ -318,40 +331,42 @@ export default function AboutPage() {
 
       <section className="pb-10 pt-10 sm:pt-14 lg:pb-16 lg:pt-16">
 
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
 
           {/* TOP HEADING */}
 
-          <div className="grid items-end gap-6 lg:grid-cols-[1.6fr_0.7fr] lg:gap-20">
+          <div className="grid grid-cols-1 items-start gap-5 md:gap-7 lg:grid-cols-[0.6fr_1.8fr_1.6fr] lg:gap-10">
 
-            <div>
+            {/* SECTION LABEL */}
 
-              <p className="about-header-copy mb-5 flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.16em]">
+            <div className="about-header-copy flex items-center gap-3 lg:pt-2">
 
-                <span className="h-[6px] w-[6px] bg-[#0b1d35]" />
+              <span className="h-[6px] w-[6px] shrink-0 bg-[#0b1d35]" />
 
+              <p className="text-[14px] font-medium leading-normal uppercase tracking-normal text-[#0b1d35]">
                 About Us
-
               </p>
 
-              <h1 className="text-[46px] font-medium leading-[1.02] tracking-[-0.055em] sm:text-[64px] lg:text-[80px] xl:text-[92px]">
+            </div>
 
-                <span className="block overflow-hidden pb-2">
+            {/* MAIN HEADING */}
+
+            <div className="min-w-0">
+
+              <h1 className="text-[30px] font-medium leading-[1.25] tracking-normal text-[#0b1d35] sm:text-[36px] lg:text-[40px] xl:text-[44px]">
+
+                <span className="block overflow-hidden pb-1">
 
                   <span className="about-title-line block">
-
                     Engineering.
-
                   </span>
 
                 </span>
 
-                <span className="block overflow-hidden pb-2">
+                <span className="block overflow-hidden pb-1">
 
-                  <span className="about-title-line block text-[#94a3b8]">
-
+                  <span className="about-title-line block">
                     Built to Last.
-
                   </span>
 
                 </span>
@@ -362,13 +377,17 @@ export default function AboutPage() {
 
             {/* RIGHT DESCRIPTION */}
 
-            <p className="about-header-copy max-w-[340px] pb-2 text-[15px] leading-[1.8] text-[#475569] lg:justify-self-end">
+            <div className="min-w-0">
 
-              Transforming ideas into durable structures
-              through precision engineering, skilled
-              fabrication and reliable workmanship.
+              <p className="about-header-copy text-[15px] font-normal leading-[1.8] tracking-normal text-[#475569] sm:text-[16px]">
 
-            </p>
+                Transforming ideas into durable structures
+                through precision engineering, skilled
+                fabrication and reliable workmanship.
+
+              </p>
+
+            </div>
 
           </div>
 
@@ -483,7 +502,7 @@ export default function AboutPage() {
 
       <section className="pb-14 lg:pb-20">
 
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
 
           <div className="about-reveal max-w-[820px]">
 
@@ -572,7 +591,9 @@ export default function AboutPage() {
                     </span>
 
                     <span aria-hidden="true">
+
                       {stat.suffix}
+
                     </span>
 
                   </p>
@@ -615,7 +636,7 @@ export default function AboutPage() {
 
       <section className="pb-14 lg:pb-20">
 
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
 
           <div className="grid gap-8 rounded-xl bg-[#f1f5f9] p-4 sm:p-6 lg:grid-cols-2 lg:gap-12 lg:p-8">
 
@@ -739,7 +760,7 @@ export default function AboutPage() {
 
       <section className="pb-14 lg:pb-20">
 
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
 
           {/* SECTION HEADING */}
 
@@ -764,34 +785,50 @@ export default function AboutPage() {
 
           <div className="about-principles-grid grid grid-cols-1 gap-px border border-[#e2e8f0] bg-[#e2e8f0] sm:grid-cols-2 lg:grid-cols-4">
 
-            {principles.map((item) => (
+            {principles.map((item) => {
 
-              <article
-                key={item.number}
-                className="about-principle-card group min-h-[220px] bg-white p-6 transition-colors duration-500 hover:bg-[#f1f5f9] lg:p-7"
-              >
+              const Icon = item.icon;
 
-                <p className="mb-5 text-[12px] font-medium tracking-wide text-[#64748b]">
+              return (
 
-                  {item.number}
+                <article
+                  key={item.number}
+                  className="about-principle-card group min-h-[220px] bg-white p-6 transition-colors duration-500 hover:bg-[#f1f5f9] lg:p-7"
+                >
 
-                </p>
+                  {/* PRINCIPLE ICON */}
 
-                <h3 className="mb-4 text-[19px] font-semibold leading-[1.3] tracking-[-0.025em]">
+                  <div className="mb-5 text-[#0b1d35]">
 
-                  {item.title}
+                    <Icon
+                      size={30}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
 
-                </h3>
+                  </div>
 
-                <p className="text-[14px] leading-[1.8] text-[#475569]">
+                  {/* TITLE */}
 
-                  {item.description}
+                  <h3 className="mb-4 text-[19px] font-semibold leading-[1.3] tracking-[-0.025em]">
 
-                </p>
+                    {item.title}
 
-              </article>
+                  </h3>
 
-            ))}
+                  {/* DESCRIPTION */}
+
+                  <p className="text-[14px] leading-[1.8] text-[#475569]">
+
+                    {item.description}
+
+                  </p>
+
+                </article>
+
+              );
+
+            })}
 
           </div>
 
@@ -800,22 +837,12 @@ export default function AboutPage() {
       </section>
 
       {/* ==================================== */}
-      {/* 06 — OUR TEAM */}
-      {/* ==================================== */}
-
-      <div className="border-t border-[#e2e8f0]">
-
-        <TeamHero />
-
-      </div>
-
-      {/* ==================================== */}
       {/* 07 — CONTACT CTA */}
       {/* ==================================== */}
 
       <section className="py-14 lg:py-20">
 
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
 
           <div className="about-reveal grid items-center gap-8 overflow-hidden rounded-xl bg-[#0b1d35] p-5 text-white sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-10">
 

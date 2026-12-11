@@ -1094,27 +1094,29 @@ export default function ServicesPage() {
       {/* 05 — FAQ SECTION */}
       {/* ========================================== */}
 
-      <section className="bg-white py-20 lg:py-28">
+      {/* ========================================== */}
+      {/* 05 — FAQ SECTION */}
+      {/* ========================================== */}
 
-        <div className="mx-auto grid max-w-[1320px] gap-10 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20 lg:px-14">
+      <section className="bg-white py-16 lg:py-20">
+
+        <div className="mx-auto grid w-full items-start gap-10 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-16 lg:px-14">
 
           {/* FAQ LEFT CONTENT */}
 
-          <div className="service-reveal">
+          <div className="service-reveal min-w-0">
 
-            <h2 className="text-[34px] font-medium leading-[1.2] tracking-[-0.025em] sm:text-[42px] lg:text-[48px]">
+            <h2 className="text-[30px] font-medium leading-[1.25] tracking-normal sm:text-[36px] lg:text-[40px] xl:text-[44px]">
 
               Frequently
 
               <span className="block">
-
                 Asked Questions
-
               </span>
 
             </h2>
 
-            <p className="mt-6 max-w-[360px] text-[15px] leading-[1.8] text-[#475569]">
+            <p className="mt-6 max-w-[420px] text-[15px] leading-[1.8] text-[#475569]">
 
               Find answers to common questions about our
               engineering, fabrication and roofing services.
@@ -1135,7 +1137,7 @@ export default function ServicesPage() {
 
           {/* FAQ ACCORDION */}
 
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
 
             {faqs.map((faq, index) => (
 

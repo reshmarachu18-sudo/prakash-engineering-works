@@ -47,7 +47,7 @@ const team = [
     {
         id: 7,
         image: "/team-images/team-01.webp",
-        name: "Team Member 07",
+        name: "Arun",
         role: "Our Team",
     },
 ];
@@ -342,7 +342,7 @@ export default function TeamHero() {
 
                     {/* SECTION LABEL AND DIVIDER */}
 
-                    <div className="mb-10 flex items-center gap-5 lg:mb-14">
+                    <div className="relative left-1/2 mb-10 flex w-screen -translate-x-1/2 items-center gap-5 px-6 sm:px-10 lg:mb-14 lg:px-14">
 
                         <div className="team-label flex shrink-0 items-center gap-3">
 

@@ -1,7 +1,7 @@
 
 "use client";
 import ContactHero from "@/components/contact-hero";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Inter } from "next/font/google";
 import gsap from "gsap";
@@ -94,6 +94,22 @@ function ContactIcon({
 export default function ContactPage() {
   const pageRef = useRef<HTMLElement>(null);
 
+  const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState("");
+  const [submitError, setSubmitError] = useState("");
+
+  function validateEmail(email: string): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+      email.trim()
+    );
+  }
+
+  function validatePhone(phone: string): boolean {
+    return /^[6-9]\d{9}$/.test(phone.trim());
+  }
   const inputClass =
     "w-full rounded-[6px] border border-[#dbe1e8] bg-white px-4 py-3.5 text-[14px] text-[#0b1d35] outline-none transition-colors duration-300 placeholder:text-[#94a3b8] focus:border-[#0b1d35] focus:ring-1 focus:ring-[#0b1d35]";
 
@@ -201,45 +217,103 @@ export default function ContactPage() {
   /* EMAIL FORM SUBMISSION */
   /* ========================================== */
 
-  function handleSubmit(
+  async function handleSubmit(
     event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
 
-    const formData = new FormData(
-      event.currentTarget
-    );
+    if (isSubmitting) return;
+
+    setSubmitSuccess("");
+    setSubmitError("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
     const name = String(
       formData.get("name") || ""
-    );
+    ).trim();
 
     const email = String(
       formData.get("email") || ""
-    );
+    ).trim();
 
     const phone = String(
       formData.get("phone") || ""
-    );
+    ).trim();
 
     const service = String(
       formData.get("service") || ""
-    );
+    ).trim();
 
     const message = String(
       formData.get("message") || ""
-    );
+    ).trim();
 
-    const subject = encodeURIComponent(
-      `New Project Enquiry - ${service || "General Enquiry"}`
-    );
+    if (!name || !service || !message) {
+      setSubmitError("Please complete all required fields.");
+      return;
+    }
 
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${message}`
-    );
+    if (!validateEmail(email)) {
+      setEmailError("Please enter a valid email address.");
+      document.getElementById("email")?.focus();
+      return;
+    }
 
-    window.location.href =
-      `mailto:${contactDetails.email}?subject=${subject}&body=${body}`;
+    setEmailError("");
+
+    if (phone && !validatePhone(phone)) {
+      setPhoneError(
+        "Please enter a valid 10-digit mobile number."
+      );
+
+      document.getElementById("phone")?.focus();
+      return;
+    }
+
+    setPhoneError("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          service,
+          message,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "Unable to send message."
+        );
+      }
+
+      setSubmitSuccess(
+        "Thank you! Your message has been submitted successfully. Our team will contact you shortly."
+      );
+
+      form.reset();
+
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -441,16 +515,12 @@ export default function ContactPage() {
                   />
 
                 </div>
-
                 <div>
-
                   <label
                     htmlFor="email"
                     className={labelClass}
                   >
-
                     Email Address *
-
                   </label>
 
                   <input
@@ -459,10 +529,55 @@ export default function ContactPage() {
                     type="email"
                     autoComplete="email"
                     placeholder="Your email address"
-                    className={inputClass}
                     required
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={
+                      emailError ? "email-error" : undefined
+                    }
+                    onInvalid={(event) => {
+                      setEmailError(
+                        event.currentTarget.validity.valueMissing
+                          ? "Email address is required."
+                          : "Please enter a valid email address."
+                      );
+                    }}
+                    onBlur={(event) => {
+                      const value = event.target.value.trim();
+
+                      if (!value) {
+                        setEmailError("Email address is required.");
+                      } else if (!validateEmail(value)) {
+                        setEmailError(
+                          "Please enter a valid email address."
+                        );
+                      } else {
+                        setEmailError("");
+                      }
+                    }}
+                    onChange={(event) => {
+                      if (emailError) {
+                        setEmailError(
+                          validateEmail(event.target.value)
+                            ? ""
+                            : "Please enter a valid email address."
+                        );
+                      }
+                    }}
+                    className={`${inputClass} ${emailError
+                      ? "!border-red-500 focus:!ring-red-500"
+                      : ""
+                      }`}
                   />
 
+                  {emailError && (
+                    <p
+                      id="email-error"
+                      role="alert"
+                      className="mt-2 text-[12px] text-red-600"
+                    >
+                      {emailError}
+                    </p>
+                  )}
                 </div>
 
               </div>
@@ -472,25 +587,66 @@ export default function ContactPage() {
               <div className="grid gap-6 sm:grid-cols-2">
 
                 <div>
-
                   <label
                     htmlFor="phone"
                     className={labelClass}
                   >
-
                     Phone Number
-
                   </label>
 
                   <input
                     id="phone"
                     name="phone"
                     type="tel"
-                    autoComplete="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    maxLength={10}
                     placeholder="Your phone number"
-                    className={inputClass}
+                    aria-invalid={Boolean(phoneError)}
+                    aria-describedby={
+                      phoneError ? "phone-error" : undefined
+                    }
+                    onChange={(event) => {
+                      const value = event.target.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
+
+                      event.target.value = value;
+
+                      if (phoneError) {
+                        setPhoneError(
+                          !value || validatePhone(value)
+                            ? ""
+                            : "Please enter a valid 10-digit mobile number."
+                        );
+                      }
+                    }}
+                    onBlur={(event) => {
+                      const value = event.target.value.trim();
+
+                      if (value && !validatePhone(value)) {
+                        setPhoneError(
+                          "Please enter a valid 10-digit mobile number."
+                        );
+                      } else {
+                        setPhoneError("");
+                      }
+                    }}
+                    className={`${inputClass} ${phoneError
+                      ? "!border-red-500 focus:!ring-red-500"
+                      : ""
+                      }`}
                   />
 
+                  {phoneError && (
+                    <p
+                      id="phone-error"
+                      role="alert"
+                      className="mt-2 text-[12px] text-red-600"
+                    >
+                      {phoneError}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -563,28 +719,51 @@ export default function ContactPage() {
 
               {/* SUBMIT BUTTON */}
 
+              {/* SUBMIT BUTTON */}
+
               <button
                 type="submit"
-                className="group flex w-full cursor-pointer items-center justify-center gap-4 rounded-[6px] bg-[#0b1d35] px-6 py-4 text-[14px] font-medium text-white transition-colors duration-300 hover:bg-[#243c59]"
+                disabled={isSubmitting}
+                className="group flex w-full cursor-pointer items-center justify-center gap-4 rounded-[6px] bg-[#0b1d35] px-6 py-4 text-[14px] font-medium text-white transition-colors duration-300 hover:bg-[#243c59] disabled:cursor-not-allowed disabled:opacity-60"
               >
+                {isSubmitting ? (
+                  <>
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
 
-                Send Message
+                    Sending Message...
+                  </>
+                ) : (
+                  <>
+                    Send Message
 
-                <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-
-                  <ContactIcon type="arrow" />
-
-                </span>
-
+                    <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                      <ContactIcon type="arrow" />
+                    </span>
+                  </>
+                )}
               </button>
 
-              <p className="text-center text-[12px] leading-relaxed text-[#64748b]">
+              {/* SUCCESS MESSAGE */}
 
-                Opens your email application to
-                send your enquiry.
+              {submitSuccess && (
+                <div
+                  role="status"
+                  className="rounded-[6px] border border-green-200 bg-green-50 p-4 text-[13px] leading-relaxed text-green-700"
+                >
+                  {submitSuccess}
+                </div>
+              )}
 
-              </p>
+              {/* ERROR MESSAGE */}
 
+              {submitError && (
+                <div
+                  role="alert"
+                  className="rounded-[6px] border border-red-200 bg-red-50 p-4 text-[13px] leading-relaxed text-red-600"
+                >
+                  {submitError}
+                </div>
+              )}
             </form>
 
           </div>

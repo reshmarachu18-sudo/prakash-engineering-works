@@ -35,7 +35,7 @@ const categoryOrder = [
     "Gates & Railings",
     "Steel Pergolas",
     "Workshop & Equipment",
-    "Our Team",
+
 ];
 
 /* ========================================== */
@@ -167,43 +167,72 @@ export default function PhotoGallery({
 
     const [reducedMotion, setReducedMotion] =
         useState(false);
+    /* ========================================== */
+    /* EXCLUDE FOUNDER AND TEAM PHOTOS */
+    /* ========================================== */
 
+    const galleryPhotos = useMemo(() => {
+        return photos.filter((photo) => {
+            const image = photo.image.toLowerCase();
+            const category = photo.category.toLowerCase();
+            const title = photo.title.toLowerCase();
+            const filename = image.split("/").pop() ?? "";
+
+            return (
+                !image.includes("/team-images/") &&
+                !image.includes("/team-portraits/") &&
+                !image.includes("founder") &&
+                !/^(team|portrait)[-_ .]/.test(filename) &&
+                !category.includes("founder") &&
+                !category.includes("team") &&
+                !title.includes("founder") &&
+                !/\bteam\b/.test(title)
+            );
+        });
+    }, [photos]);
+
+    /* ========================================== */
     /* AVAILABLE CATEGORIES */
+    /* ========================================== */
 
     const categories = useMemo(
         () => [
             "All Photos",
             ...categoryOrder.filter((category) =>
-                photos.some(
-                    (photo) =>
-                        photo.category === category
+                galleryPhotos.some(
+                    (photo) => photo.category === category
                 )
             ),
         ],
-        [photos]
+        [galleryPhotos]
     );
 
+    /* ========================================== */
     /* FILTERED PHOTOS */
+    /* ========================================== */
 
     const filteredPhotos = useMemo(() => {
         if (activeCategory === "All Photos") {
-            return photos;
+            return galleryPhotos;
         }
 
-        return photos.filter(
-            (photo) =>
-                photo.category === activeCategory
+        return galleryPhotos.filter(
+            (photo) => photo.category === activeCategory
         );
-    }, [photos, activeCategory]);
+    }, [galleryPhotos, activeCategory]);
 
     const totalPhotos = filteredPhotos.length;
 
+    /* ========================================== */
+    /* SELECTED PHOTO */
+    /* ========================================== */
+
     const selectedPhoto =
         selectedIndex !== null
-            ? filteredPhotos[selectedIndex]
+            ? filteredPhotos[selectedIndex] ?? null
             : null;
 
-    const isPopupOpen = selectedIndex !== null;
+    const isPopupOpen = selectedPhoto !== null;
 
     /* ========================================== */
     /* CAROUSEL NAVIGATION */
@@ -214,8 +243,7 @@ export default function PhotoGallery({
 
         setActiveIndex(
             (current) =>
-                (current - 1 + totalPhotos) %
-                totalPhotos
+                (current - 1 + totalPhotos) % totalPhotos
         );
     }
 
@@ -233,7 +261,6 @@ export default function PhotoGallery({
         setActiveIndex(0);
         setSelectedIndex(null);
     }
-
     /* ========================================== */
     /* LIGHTBOX NAVIGATION */
     /* ========================================== */
@@ -595,14 +622,11 @@ export default function PhotoGallery({
                         Our Photos
 
                     </h1>
-
-                    <p className="gallery-heading mx-auto mt-5 max-w-[480px] text-[15px] leading-[1.8] text-[#475569] sm:text-[16px]">
-
-                        A closer look at our projects,
-                        people and precision craftsmanship.
-
+                    <p className="mt-4 max-w-[480px] text-[15px] leading-[1.8] text-[#475569]">
+                        Discover our engineering work,
+                        fabrication projects and precision
+                        craftsmanship.
                     </p>
-
                 </div>
 
                 {/* CATEGORY FILTERS */}

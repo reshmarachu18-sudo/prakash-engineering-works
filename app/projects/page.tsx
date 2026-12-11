@@ -525,7 +525,7 @@ export default function ProjectsPage() {
 
         {/* HERO CONTENT */}
 
-        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-16 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
+        <div className="relative z-10 mx-auto w-full px-6 pb-16 sm:px-10 sm:pb-20 lg:px-14 lg:pb-24">
 
           <div className="hero-reveal mb-6 flex items-center gap-3">
 
@@ -624,11 +624,10 @@ export default function ProjectsPage() {
 
         {/* SECTION CONTENT */}
 
-        <div className="relative z-10 mx-auto max-w-[1600px] py-16 sm:py-20 lg:py-24">
-
+        <div className="relative z-10 mx-auto w-full py-16 sm:py-20 lg:py-24">
           {/* SECTION HEADING */}
 
-          <div className="scroll-reveal mb-10 px-6 sm:px-10 lg:mb-14 lg:px-16">
+          <div className="scroll-reveal mb-10 px-6 sm:px-10 lg:mb-14 lg:px-14">
 
             <h2
               id="project-gallery-heading"
@@ -645,7 +644,7 @@ export default function ProjectsPage() {
 
           <div
             ref={autoSliderRef}
-            className="grid items-center gap-10 pl-6 sm:pl-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:pl-16"
+            className="grid w-full items-center gap-10 pl-6 sm:pl-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12 lg:pl-14"
           >
 
             {/* LEFT SIDE CONTENT */}
@@ -751,7 +750,7 @@ export default function ProjectsPage() {
 
           {/* PLAY AND PAUSE CONTROL */}
 
-          <div className="mt-6 flex justify-end px-6 sm:px-10 lg:px-16">
+          <div className="mt-6 flex justify-end px-6 sm:px-10 lg:px-14">
 
             <button
               type="button"
@@ -795,7 +794,7 @@ export default function ProjectsPage() {
         className="scroll-mt-24 bg-[#f1f5f9] py-20 text-[#0b1d35] lg:py-28"
       >
 
-        <div className="mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-16">
+        <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
 
           {/* SECTION INTRODUCTION */}
 

@@ -74,8 +74,7 @@ function FooterLinks({
     </nav>
   );
 }
-
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 const getClientYear = () => new Date().getFullYear();
 const getServerYear = () => 2026;
 
@@ -87,7 +86,6 @@ export default function Footer() {
     getClientYear,
     getServerYear
   );
-
   // ==========================================
   // GSAP SCROLL ANIMATIONS
   // ==========================================
@@ -165,14 +163,12 @@ export default function Footer() {
       className={`${inter.className} relative w-full overflow-hidden border-t border-white/15 bg-[#0b1d35] text-white antialiased`}
     >
 
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
-
+      <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
         {/* ===================================== */}
         {/* TOP ROW — LOGO AND CONTACT BUTTON */}
         {/* ===================================== */}
 
-        <div className="footer-reveal flex flex-wrap items-center justify-between gap-6 pb-8 pt-12 md:pb-10 md:pt-16 lg:pt-20">
-
+        <div className="footer-reveal flex flex-wrap items-center justify-between gap-6 py-8 lg:py-10">
           {/* COMPANY LOGO */}
 
           <Link
@@ -238,8 +234,7 @@ export default function Footer() {
         {/* MAIN FOOTER NAVIGATION */}
         {/* ===================================== */}
 
-        <div className="grid grid-cols-2 items-start gap-x-6 gap-y-10 py-10 md:py-14 lg:grid-cols-[0.85fr_1.15fr_0.85fr_1.4fr] lg:gap-12 lg:py-16">
-
+        <div className="grid grid-cols-2 items-start gap-x-6 gap-y-8 py-8 md:py-10 lg:grid-cols-[1fr_1fr_1fr_1.3fr] lg:gap-10 lg:py-12">
           {/* QUICK LINKS */}
 
           <FooterLinks

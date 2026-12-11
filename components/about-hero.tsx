@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -66,7 +65,6 @@ export default function AboutHero() {
       let galleryTimeline: gsap.core.Timeline;
 
       const ctx = gsap.context(() => {
-
         // =====================================
         // INITIAL CONTENT ANIMATION STATES
         // =====================================
@@ -117,8 +115,6 @@ export default function AboutHero() {
           },
         });
 
-        // ABOUT US LABEL
-
         contentTimeline.to(
           ".about-label",
           {
@@ -129,8 +125,6 @@ export default function AboutHero() {
           0
         );
 
-        // SQUARE ACCENT
-
         contentTimeline.to(
           ".about-accent",
           {
@@ -140,8 +134,6 @@ export default function AboutHero() {
           },
           0.15
         );
-
-        // HEADING LINE REVEAL
 
         contentTimeline.to(
           ".about-heading-line",
@@ -155,8 +147,6 @@ export default function AboutHero() {
           0.2
         );
 
-        // DESCRIPTION REVEAL
-
         contentTimeline.to(
           ".about-description",
           {
@@ -167,8 +157,6 @@ export default function AboutHero() {
           },
           0.65
         );
-
-        // CTA BUTTON REVEAL
 
         contentTimeline.to(
           ".about-button",
@@ -223,7 +211,6 @@ export default function AboutHero() {
             paused: pausedRef.current,
           }
         );
-
       }, section);
 
       // =====================================
@@ -320,116 +307,88 @@ export default function AboutHero() {
   return (
     <section
       ref={sectionRef}
-      className={`${inter.className} relative overflow-hidden bg-white py-14 antialiased md:py-20 lg:py-24`}
+      className={`${inter.className} relative w-full overflow-hidden bg-white py-8 antialiased md:py-12 lg:py-16`}
     >
-
       {/* ===================================== */}
       {/* ABOUT CONTENT */}
       {/* ===================================== */}
 
       <div
         ref={contentRef}
-        className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14"
+        className="mx-auto w-full px-6 sm:px-10 lg:px-14"
       >
+        {/* TOP SECTION DIVIDER */}
 
-        {/* SECTION DIVIDER */}
-
-        <div className="mb-8 md:mb-10 lg:mb-12">
-
-          <div className="mt-8 h-px w-full bg-[#cbd5e1] md:mt-10" />
-
+        <div className="mb-6 md:mb-8 lg:mb-10">
+          <div className="h-px w-full bg-[#cbd5e1]" />
         </div>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[0.35fr_1.1fr_1fr] lg:gap-10">
+        {/* THREE COLUMN CONTENT LAYOUT */}
+
+        <div className="grid grid-cols-1 items-start gap-5 md:gap-7 lg:grid-cols-[0.6fr_1.8fr_1.6fr] lg:gap-10">
 
           {/* SECTION LABEL */}
 
-          <div className="about-label flex items-center gap-3 pt-2">
-
+          <div className="about-label flex items-center gap-3 lg:pt-2">
             <span className="about-accent h-[6px] w-[6px] shrink-0 bg-[#0b1d35]" />
 
-            <p className="text-[14px] font-medium leading-normal tracking-normal text-[#0b1d35]">
-
+            <p className="text-[14px] font-medium leading-normal uppercase tracking-normal text-[#0b1d35]">
               About Us
-
             </p>
-
           </div>
 
           {/* MAIN HEADING */}
 
-          <div>
-
+          <div className="min-w-0">
             <h2 className="text-[30px] font-medium leading-[1.25] tracking-normal text-[#0b1d35] sm:text-[36px] lg:text-[40px] xl:text-[44px]">
 
               {/* FIRST HEADING LINE */}
 
               <span className="block overflow-hidden pb-1">
-
                 <span className="about-heading-line block">
-
                   Engineering strength.
-
                 </span>
-
               </span>
 
               {/* SECOND HEADING LINE */}
 
               <span className="block overflow-hidden pb-1">
-
                 <span className="about-heading-line block">
-
                   Building lasting trust.
-
                 </span>
-
               </span>
 
             </h2>
-
           </div>
 
           {/* ABOUT DESCRIPTION */}
 
-          <div>
-
-            <p className="about-description mb-5 text-[15px] font-normal leading-[1.8] tracking-normal text-[#475569] sm:text-[16px]">
-
+          <div className="min-w-0">
+            <p className="about-description mb-4 text-[15px] font-normal leading-[1.8] tracking-normal text-[#475569] sm:text-[16px]">
               Welcome to Prakash Engineering Works.
               We deliver quality engineering and metal
               fabrication solutions with a focus on
               strength, precision and durability.
-
             </p>
 
             <p className="about-description mb-6 text-[15px] font-normal leading-[1.8] tracking-normal text-[#475569] sm:text-[16px]">
-
               Every project reflects our commitment
               to careful workmanship, reliable service
               and customer satisfaction.
-
             </p>
 
             {/* CTA BUTTON */}
 
             <div className="about-button">
-
               <Link
                 href="/projects"
                 className="inline-flex min-h-[48px] items-center justify-center bg-[#0b1d35] px-6 py-3 text-[14px] font-medium leading-normal tracking-normal text-white transition-colors duration-300 hover:bg-[#243c59]"
               >
-
                 Explore Our Projects
-
               </Link>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
 
       {/* ===================================== */}
@@ -438,24 +397,20 @@ export default function AboutHero() {
 
       <div
         ref={galleryRef}
-        className="mt-10 md:mt-14"
+        className="mt-8 md:mt-10 lg:mt-12"
       >
-
         <div className="gallery-reveal">
 
           {/* GALLERY PAUSE / PLAY CONTROL */}
 
-          <div className="mx-auto mb-5 flex max-w-[1440px] items-center justify-end px-5 sm:px-8 lg:px-14">
-
+          <div className="mx-auto mb-4 flex w-full items-center justify-end px-6 sm:px-10 lg:px-14">
             <button
               type="button"
               onClick={toggleAnimation}
               aria-label={paused ? "Play gallery" : "Pause gallery"}
               className="flex h-9 w-9 items-center justify-center border border-[#0b1d35] text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white motion-reduce:hidden"
             >
-
               {paused ? (
-
                 <svg
                   width="16"
                   height="16"
@@ -463,13 +418,9 @@ export default function AboutHero() {
                   fill="currentColor"
                   aria-hidden="true"
                 >
-
                   <path d="M8 5v14l11-7z" />
-
                 </svg>
-
               ) : (
-
                 <svg
                   width="16"
                   height="16"
@@ -477,15 +428,10 @@ export default function AboutHero() {
                   fill="currentColor"
                   aria-hidden="true"
                 >
-
                   <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
-
                 </svg>
-
               )}
-
             </button>
-
           </div>
 
           {/* CONTINUOUS IMAGE CAROUSEL */}
@@ -501,7 +447,6 @@ export default function AboutHero() {
               }
             }}
           >
-
             <div
               ref={trackRef}
               className="flex w-max will-change-transform motion-reduce:will-change-auto"
@@ -513,14 +458,11 @@ export default function AboutHero() {
                 ref={groupRef}
                 className="flex shrink-0 gap-4 pr-4"
               >
-
                 {images.map((image) => (
-
                   <div
                     key={image.src}
                     className="group relative h-[130px] w-[190px] shrink-0 overflow-hidden bg-[#f1f5f9] sm:h-[150px] sm:w-[220px] lg:h-[170px] lg:w-[250px]"
                   >
-
                     <Image
                       src={`/about-images/${image.src}`}
                       alt={image.title}
@@ -529,11 +471,8 @@ export default function AboutHero() {
                       sizes="(max-width: 639px) 190px, (max-width: 1023px) 220px, 250px"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
                     />
-
                   </div>
-
                 ))}
-
               </div>
 
               {/* DUPLICATE GROUP FOR SEAMLESS LOOP */}
@@ -542,14 +481,11 @@ export default function AboutHero() {
                 aria-hidden="true"
                 className="flex shrink-0 gap-4 pr-4 motion-reduce:hidden"
               >
-
                 {images.map((image) => (
-
                   <div
                     key={`duplicate-${image.src}`}
                     className="group relative h-[130px] w-[190px] shrink-0 overflow-hidden bg-[#f1f5f9] sm:h-[150px] sm:w-[220px] lg:h-[170px] lg:w-[250px]"
                   >
-
                     <Image
                       src={`/about-images/${image.src}`}
                       alt=""
@@ -558,29 +494,21 @@ export default function AboutHero() {
                       sizes="(max-width: 639px) 190px, (max-width: 1023px) 220px, 250px"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
                     />
-
                   </div>
-
                 ))}
-
               </div>
 
             </div>
-
           </div>
-
         </div>
 
         {/* ANIMATED BOTTOM DIVIDER */}
 
-        <div className="mx-auto mt-7 max-w-[1440px] px-5 sm:px-8 lg:px-14">
-
+        <div className="mx-auto mt-6 w-full px-6 sm:px-10 lg:px-14">
           <div className="about-divider h-px w-full bg-[#cbd5e1]" />
-
         </div>
 
       </div>
-
     </section>
   );
 }
