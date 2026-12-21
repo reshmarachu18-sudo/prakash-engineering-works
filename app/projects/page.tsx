@@ -5,17 +5,10 @@ import WeldingSparks from "@/components/welding-sparks";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 /* ========================================== */
 /* PROJECT DATA */
@@ -80,8 +73,10 @@ type Project = (typeof projects)[number];
 
 function Arrow({
   direction = "diagonal",
+  className = "h-6 w-6",
 }: {
   direction?: "left" | "right" | "diagonal";
+  className?: string;
 }) {
   return (
     <svg
@@ -94,6 +89,7 @@ function Arrow({
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={className}
     >
       {direction === "left" ? (
         <path d="M20 12H4M11 5L4 12L11 19" />
@@ -493,7 +489,7 @@ export default function ProjectsPage() {
   return (
     <main
       ref={pageRef}
-      className={`${inter.className} min-h-screen overflow-hidden bg-[#071321] antialiased`}
+      className="min-h-screen overflow-hidden bg-[#071321] antialiased"
     >
 
       {/* ====================================== */}
@@ -791,24 +787,24 @@ export default function ProjectsPage() {
       <section
         ref={showcaseRef}
         id="project-showcase"
-        className="scroll-mt-24 bg-[#f1f5f9] py-20 text-[#0b1d35] lg:py-28"
+        className="scroll-mt-24 bg-[#f1f5f9] py-12 text-[#0b1d35] sm:py-16 lg:py-28"
       >
 
-        <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto w-full px-4 sm:px-10 lg:px-14">
 
           {/* SECTION INTRODUCTION */}
 
-          <div className="scroll-reveal mb-12 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end">
+          <div className="scroll-reveal mb-8 flex flex-col justify-between gap-4 sm:mb-12 sm:gap-6 lg:mb-16 lg:flex-row lg:items-end">
 
             <div>
 
-              <p className="mb-5 text-[12px] font-medium uppercase tracking-[0.15em] text-[#64748b]">
+              <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#64748b] sm:mb-5 sm:text-[12px]">
 
                 Explore Our Expertise
 
               </p>
 
-              <h2 className="text-[36px] font-medium leading-[1.15] tracking-[-0.035em] sm:text-[48px] lg:text-[60px]">
+              <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-0.035em] sm:text-[48px] lg:text-[60px]">
 
                 Precision in practice.
 
@@ -816,7 +812,7 @@ export default function ProjectsPage() {
 
             </div>
 
-            <p className="max-w-[370px] text-[15px] leading-[1.8] text-[#475569] sm:text-[16px]">
+            <p className="max-w-[370px] text-[14px] leading-[1.7] text-[#475569] sm:text-[16px] sm:leading-[1.8]">
 
               Explore the possibilities of custom
               engineering and architectural fabrication.
@@ -827,11 +823,11 @@ export default function ProjectsPage() {
 
           {/* INTERACTIVE PROJECT LAYOUT */}
 
-          <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.5fr] lg:gap-20">
+          <div className="grid grid-cols-[minmax(0,42fr)_minmax(0,58fr)] items-start gap-3 sm:gap-6 md:gap-8 lg:grid-cols-[0.8fr_1.5fr] lg:gap-20">
 
             {/* LEFT SIDE PROJECT LIST */}
 
-            <div className="scroll-reveal">
+            <div className="scroll-reveal min-w-0">
 
               {projects.map((project, index) => {
                 const isActive =
@@ -846,18 +842,18 @@ export default function ProjectsPage() {
                     onClick={() =>
                       selectProject(index)
                     }
-                    className={`group flex w-full cursor-pointer items-center justify-between gap-4 border-b border-[#cbd5e1] py-6 text-left transition-colors duration-300 sm:py-7 ${isActive ? "text-[#0b1d35]" : "text-[#64748b] hover:text-[#0b1d35]"}`}
+                    className={`group flex w-full cursor-pointer items-center justify-between gap-1.5 border-b border-[#cbd5e1] py-2.5 text-left transition-colors duration-300 sm:gap-3 sm:py-4 lg:gap-4 lg:py-7 ${isActive ? "text-[#0b1d35]" : "text-[#64748b] hover:text-[#0b1d35]"}`}
                   >
 
-                    <div className="flex items-center gap-5">
+                    <div className="flex min-w-0 items-start gap-1.5 sm:items-center sm:gap-3 lg:gap-5">
 
-                      <span className="text-[12px] tabular-nums">
+                      <span className="shrink-0 pt-0.5 text-[10px] tabular-nums sm:pt-0 sm:text-[12px]">
 
                         {project.id}
 
                       </span>
 
-                      <span className="text-[18px] font-medium leading-[1.4] sm:text-[21px]">
+                      <span className="min-w-0 text-[12px] font-medium leading-[1.35] sm:text-[15px] sm:leading-[1.4] lg:text-[21px]">
 
                         {project.title}
 
@@ -869,7 +865,10 @@ export default function ProjectsPage() {
                       className={`shrink-0 transition-all duration-300 ${isActive ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"}`}
                     >
 
-                      <Arrow direction="right" />
+                      <Arrow
+                        direction="right"
+                        className="h-3.5 w-3.5 sm:h-4 sm:w-4 lg:h-6 lg:w-6"
+                      />
 
                     </span>
 
@@ -880,9 +879,9 @@ export default function ProjectsPage() {
 
               {/* MANUAL NAVIGATION */}
 
-              <div className="mt-10 flex items-center justify-between">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 sm:mt-6 lg:mt-10 lg:flex-nowrap">
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3">
 
                   {/* PREVIOUS PROJECT */}
 
@@ -890,10 +889,13 @@ export default function ProjectsPage() {
                     type="button"
                     onClick={previousProject}
                     aria-label="Previous project"
-                    className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#0b1d35] text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0b1d35] text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white sm:h-10 sm:w-10 lg:h-12 lg:w-12"
                   >
 
-                    <Arrow direction="left" />
+                    <Arrow
+                      direction="left"
+                      className="h-3.5 w-3.5 sm:h-4 sm:w-4 lg:h-6 lg:w-6"
+                    />
 
                   </button>
 
@@ -903,10 +905,13 @@ export default function ProjectsPage() {
                     type="button"
                     onClick={nextProject}
                     aria-label="Next project"
-                    className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#0b1d35] text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0b1d35] text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white sm:h-10 sm:w-10 lg:h-12 lg:w-12"
                   >
 
-                    <Arrow direction="right" />
+                    <Arrow
+                      direction="right"
+                      className="h-3.5 w-3.5 sm:h-4 sm:w-4 lg:h-6 lg:w-6"
+                    />
 
                   </button>
 
@@ -914,7 +919,7 @@ export default function ProjectsPage() {
 
                 {/* PROJECT COUNTER */}
 
-                <div className="flex items-center gap-3 text-[14px] font-medium tabular-nums">
+                <div className="flex items-center gap-1 text-[11px] font-medium tabular-nums sm:gap-2 sm:text-[13px] lg:gap-3 lg:text-[14px]">
 
                   <span>
 
@@ -946,7 +951,7 @@ export default function ProjectsPage() {
 
             {/* RIGHT SIDE ACTIVE PROJECT */}
 
-            <div ref={showcaseContentRef}>
+            <div ref={showcaseContentRef} className="min-w-0">
 
               {/* PROJECT IMAGE */}
 
@@ -961,7 +966,7 @@ export default function ProjectsPage() {
                     src={activeProject.image}
                     alt={activeProject.title}
                     fill
-                    sizes="(max-width: 1023px) 100vw, 65vw"
+                    sizes="(max-width: 1023px) 58vw, 65vw"
                     className="object-cover object-center"
                   />
 
@@ -971,17 +976,17 @@ export default function ProjectsPage() {
 
               {/* PROJECT DETAILS */}
 
-              <div className="mt-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+              <div className="mt-3.5 flex flex-col justify-between gap-3 sm:mt-5 sm:flex-row sm:items-start sm:gap-4 lg:mt-7 lg:gap-5">
 
-                <div className="max-w-[520px]">
+                <div className="min-w-0 max-w-[520px]">
 
-                  <h3 className="showcase-text text-[26px] font-medium sm:text-[32px]">
+                  <h3 className="showcase-text text-[17px] font-medium leading-[1.25] sm:text-[24px] sm:leading-[1.3] lg:text-[32px] lg:leading-[1.5]">
 
                     {activeProject.title}
 
                   </h3>
 
-                  <p className="showcase-text mt-3 text-[15px] leading-[1.8] text-[#475569]">
+                  <p className="showcase-text mt-1.5 text-[12px] leading-[1.6] text-[#475569] sm:mt-2 sm:text-[14px] sm:leading-[1.7] lg:mt-3 lg:text-[15px] lg:leading-[1.8]">
 
                     {activeProject.description}
 
@@ -994,10 +999,10 @@ export default function ProjectsPage() {
                 <Link
                   href="/contact"
                   aria-label={`Enquire about ${activeProject.title}`}
-                  className="showcase-text flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0b1d35] text-white transition-colors duration-300 hover:bg-[#243c59]"
+                  className="showcase-text flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0b1d35] text-white transition-colors duration-300 hover:bg-[#243c59] sm:h-10 sm:w-10 lg:h-12 lg:w-12"
                 >
 
-                  <Arrow />
+                  <Arrow className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
 
                 </Link>
 

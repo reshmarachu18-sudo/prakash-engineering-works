@@ -4,14 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { Inter } from "next/font/google";
 import gsap from "gsap";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
 
 // QUICK LINKS
 
@@ -160,7 +153,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className={`${inter.className} relative w-full overflow-hidden border-t border-white/15 bg-[#0b1d35] text-white antialiased`}
+      className="relative w-full overflow-hidden border-t border-white/15 bg-[#0b1d35] text-white antialiased"
     >
 
       <div className="mx-auto w-full px-6 sm:px-10 lg:px-14">

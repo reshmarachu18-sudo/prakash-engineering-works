@@ -3,17 +3,10 @@
 import ContactHero from "@/components/contact-hero";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { Inter } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 /* ========================================== */
 /* CONTACT DETAILS */
@@ -319,7 +312,7 @@ export default function ContactPage() {
   return (
     <main
       ref={pageRef}
-      className={`${inter.className} min-h-screen overflow-hidden bg-white text-[#0b1d35] antialiased`}
+      className="min-h-screen overflow-hidden bg-white text-[#0b1d35] antialiased"
     >
 
       {/* ====================================== */}

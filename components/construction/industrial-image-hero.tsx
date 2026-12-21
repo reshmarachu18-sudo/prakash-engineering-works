@@ -2,18 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 import gsap from "gsap";
-
-// ==========================================
-// FONT CONFIGURATION
-// ==========================================
-
-const inter = Inter({
-    subsets: ["latin"],
-    display: "swap",
-    weight: ["400", "500", "600"],
-});
 
 // ==========================================
 // CONSTRUCTION IMAGES
@@ -539,7 +528,7 @@ export default function IndustrialImageHero() {
         <section
             ref={sectionRef}
             aria-label="Industrial construction showcase"
-            className={`${inter.className} relative isolate w-full min-w-0 overflow-hidden bg-white antialiased md:h-[calc(100svh-var(--construction-nav-height,64px))] md:min-h-[500px] md:bg-[#e9edf0]`}
+            className="relative isolate w-full min-w-0 overflow-hidden bg-white antialiased md:h-[calc(100svh-var(--construction-nav-height,64px))] md:min-h-[500px] md:bg-[#e9edf0]"
         >
 
             {/* CONSTRUCTION IMAGE AREA */}

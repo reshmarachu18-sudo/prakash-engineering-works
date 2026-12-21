@@ -4,7 +4,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navigationLinks = [
   { name: "Home", href: "/" },
@@ -20,28 +20,94 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
+  const wasOpenRef = useRef(false);
+  const lastPathnameRef = useRef(pathname);
+
   // CLOSE MOBILE MENU WHEN PAGE CHANGES
 
-    if (prevPathname !== pathname) {
-      setPrevPathname(pathname);
-      setMenuOpen(false);
-}
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+  }
 
-// CLOSE MOBILE MENU USING ESCAPE KEY
+  // MANAGE SCROLL LOCK, FOCUS, ESCAPE KEY & DESKTOP RESIZE
 
-useEffect(() => {
-  const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") {
-      setMenuOpen(false);
+  useEffect(() => {
+    if (!menuOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+
+        if (lastPathnameRef.current === pathname) {
+          menuButtonRef.current?.focus({ preventScroll: true });
+        }
+      }
+
+      lastPathnameRef.current = pathname;
+      return;
     }
-  };
 
-  window.addEventListener("keydown", handleKeyDown);
+    wasOpenRef.current = true;
+    lastPathnameRef.current = pathname;
 
-  return () => {
-    window.removeEventListener("keydown", handleKeyDown);
-  };
-}, []);
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    closeButtonRef.current?.focus({ preventScroll: true });
+
+    const desktopMedia = window.matchMedia("(min-width: 1280px)");
+
+    const handleMediaChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const drawer = drawerRef.current;
+
+      if (!drawer) return;
+
+      const focusableElements = drawer.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+
+      if (focusableElements.length === 0) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    desktopMedia.addEventListener("change", handleMediaChange);
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      desktopMedia.removeEventListener("change", handleMediaChange);
+    };
+  }, [menuOpen, pathname]);
 
 // ACTIVE PAGE CHECK
 
@@ -57,6 +123,7 @@ const isActive = (href: string) => {
 };
 
 return (
+  <>
   <header className="sticky top-0 z-50 w-full border-b border-[#e2e8f0] bg-white">
 
     <nav
@@ -167,6 +234,7 @@ return (
       {/* ===================================== */}
 
       <button
+        ref={menuButtonRef}
         type="button"
         aria-label={menuOpen ? "Close navigation" : "Open navigation"}
         aria-expanded={menuOpen}
@@ -191,96 +259,188 @@ return (
 
     </nav>
 
-    {/* ===================================== */}
-    {/* MOBILE NAVIGATION PANEL */}
-    {/* ===================================== */}
+  </header>
 
-    <div
-      id="mobile-navigation"
-      inert={!menuOpen}
-      aria-hidden={!menuOpen}
-      className={`absolute inset-x-0 top-full grid bg-white transition-all duration-500 ease-in-out motion-reduce:transition-none xl:hidden ${menuOpen ? "grid-rows-[1fr] border-b border-[#cbd5e1] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"}`}
-    >
+  {/* ===================================== */}
+  {/* MOBILE FLY-OUT BACKDROP OVERLAY */}
+  {/* ===================================== */}
 
-      <div className="min-h-0 overflow-hidden">
+  <div
+    aria-hidden="true"
+    onClick={() => setMenuOpen(false)}
+    className={`fixed inset-0 z-[90] bg-[#071321]/60 backdrop-blur-[2px] transition-opacity duration-300 ease-in-out motion-reduce:transition-none xl:hidden ${
+      menuOpen
+        ? "opacity-100"
+        : "pointer-events-none opacity-0"
+    }`}
+  />
 
-        <div className="max-h-[calc(100dvh-84px)] overflow-y-auto px-5 pb-7 pt-3 sm:px-8">
+  {/* ===================================== */}
+  {/* MOBILE SIDE FLY-OUT MENU */}
+  {/* ===================================== */}
 
-          {/* MOBILE NAVIGATION LINKS */}
+  <aside
+    ref={drawerRef}
+    id="mobile-navigation"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+    inert={!menuOpen}
+    aria-hidden={!menuOpen}
+    className={`fixed inset-y-0 right-0 z-[100] flex h-dvh w-[80%] max-w-[360px] flex-col bg-[#0b1d35] text-white shadow-2xl motion-reduce:transition-none xl:hidden ${
+      menuOpen
+        ? "visible translate-x-0 [transition:transform_300ms_ease-in-out,visibility_0s_linear_0s]"
+        : "pointer-events-none invisible translate-x-full [transition:transform_300ms_ease-in-out,visibility_0s_linear_300ms]"
+    }`}
+  >
 
-          <div className="flex flex-col">
+    {/* DRAWER TOP BAR: LOGO & CLOSE BUTTON */}
 
-            {navigationLinks.map((item, index) => (
+    <div className="flex shrink-0 items-center justify-between border-b border-white/15 px-5 py-4 sm:px-6">
 
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  transitionDelay: menuOpen
-                    ? `${index * 45}ms`
-                    : "0ms",
-                }}
-                className={`flex items-center justify-between border-b border-[#e2e8f0] py-4 text-[19px] font-medium tracking-[-0.02em] transition-all duration-300 motion-reduce:transition-none ${menuOpen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"} ${isActive(item.href) ? "text-[#0b1d35]" : "text-[#475569] hover:text-[#0b1d35]"}`}
-              >
+      <Link
+        href="/"
+        onClick={() => setMenuOpen(false)}
+        className="flex min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
 
-                {item.name}
+        <Image
+          src="/logo-new.png"
+          alt="Prakash Engineering Works"
+          width={40}
+          height={40}
+          className="h-[38px] w-[38px] shrink-0 object-contain"
+        />
 
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
+        <div className="flex flex-col">
 
-                  <path d="M7 17 17 7M7 7h10v10" />
+          <span className="text-[18px] font-bold leading-[1.1] tracking-[0.025em] text-white">
 
-                </svg>
+            PRAKASH
 
-              </Link>
+          </span>
 
-            ))}
+          <span className="mt-1 text-[8.5px] font-medium leading-none tracking-[0.14em] text-white/85">
 
-          </div>
+            ENGINEERING WORKS
 
-          {/* MOBILE CTA BUTTONS */}
-
-          <div className="mt-7 grid gap-3 sm:grid-cols-2">
-
-            <Link
-              href="/contact"
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[48px] items-center justify-center bg-[#f1f5f9] px-5 py-3 text-[14px] font-medium text-[#0b1d35] transition-colors duration-300 hover:bg-[#e2e8f0]"
-            >
-
-              Contact Us
-
-            </Link>
-
-            <Link
-              href="/contact"
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[48px] items-center justify-center bg-[#0b1d35] px-5 py-3 text-[14px] font-medium text-white transition-colors duration-300 hover:bg-[#243c59]"
-            >
-
-              Get a Roof Estimate
-
-            </Link>
-
-          </div>
+          </span>
 
         </div>
+
+      </Link>
+
+      <button
+        ref={closeButtonRef}
+        type="button"
+        aria-label="Close navigation"
+        onClick={() => setMenuOpen(false)}
+        className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-white/20 text-white transition-colors duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+
+          <path d="M18 6 6 18M6 6l12 12" />
+
+        </svg>
+
+      </button>
+
+    </div>
+
+    {/* DRAWER BODY: VERTICAL LINKS & CTAs */}
+
+    <div className="flex flex-1 flex-col justify-between overflow-y-auto px-5 py-6 sm:px-6">
+
+      {/* MOBILE NAVIGATION LINKS */}
+
+      <nav
+        aria-label="Mobile navigation links"
+        className="flex flex-col gap-1.5"
+      >
+
+        {navigationLinks.map((item) => {
+          const active = isActive(item.href);
+
+          return (
+
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+              className={`flex items-center justify-between rounded-md px-3.5 py-3.5 text-[16px] leading-[1.4] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                active
+                  ? "border-l-2 border-white bg-white/12 font-semibold text-white"
+                  : "font-normal text-white/80 hover:bg-white/8 hover:text-white"
+              }`}
+            >
+
+              <span>{item.name}</span>
+
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={active ? "text-white" : "text-white/50"}
+              >
+
+                <path d="M7 17 17 7M7 7h10v10" />
+
+              </svg>
+
+            </Link>
+
+          );
+        })}
+
+      </nav>
+
+      {/* MOBILE CTA BUTTONS */}
+
+      <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-6">
+
+        <Link
+          href="/contact"
+          onClick={() => setMenuOpen(false)}
+          className="flex min-h-[46px] items-center justify-center rounded-md border border-white/25 bg-white/10 px-5 py-3 text-[14px] font-medium text-white transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+
+          Contact Us
+
+        </Link>
+
+        <Link
+          href="/contact"
+          onClick={() => setMenuOpen(false)}
+          className="flex min-h-[46px] items-center justify-center rounded-md bg-white px-5 py-3 text-[14px] font-medium text-[#0b1d35] transition-colors duration-200 hover:bg-[#e2e8f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+
+          Get a Roof Estimate
+
+        </Link>
 
       </div>
 
     </div>
 
-  </header>
+  </aside>
+  </>
 );
 }

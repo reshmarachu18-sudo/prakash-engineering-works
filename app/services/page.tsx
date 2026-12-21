@@ -4,15 +4,8 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -528,7 +521,7 @@ export default function ServicesPage() {
   return (
     <main
       ref={pageRef}
-      className={`${inter.className} min-h-screen overflow-hidden bg-white text-[#0b1d35] antialiased`}
+      className="min-h-screen overflow-hidden bg-white text-[#0b1d35] antialiased"
     >
 
       {/* ========================================== */}

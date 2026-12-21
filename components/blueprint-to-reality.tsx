@@ -1,18 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Inter } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import ImageComparison from "@/components/image-comparison";
 import { blueprintProjects } from "@/data/blueprint-projects";
-
-const inter = Inter({
-    subsets: ["latin"],
-    display: "swap",
-    weight: ["400", "500", "600"],
-});
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -165,7 +158,7 @@ export default function BlueprintToReality() {
             ref={sectionRef}
             id="blueprint-to-reality"
             aria-labelledby="blueprint-heading"
-            className={`${inter.className} overflow-hidden bg-white py-12 text-[#0b1d35] antialiased sm:py-14 lg:py-16`}
+            className="overflow-hidden bg-white py-12 text-[#0b1d35] antialiased sm:py-14 lg:py-16"
         >
             {/* Section heading */}
             <div

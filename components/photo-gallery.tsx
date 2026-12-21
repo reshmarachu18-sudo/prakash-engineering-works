@@ -10,7 +10,6 @@ import {
 } from "react";
 
 import Image from "next/image";
-import { Inter } from "next/font/google";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,12 +19,6 @@ import type {
 } from "@/lib/gallery-images";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const inter = Inter({
-    subsets: ["latin"],
-    weight: ["400", "500", "600"],
-    display: "swap",
-});
 
 const categoryOrder = [
     "Completed Projects",
@@ -604,7 +597,7 @@ export default function PhotoGallery({
     return (
         <main
             ref={pageRef}
-            className={`${inter.className} min-h-screen overflow-hidden bg-white text-[#0b1d35] antialiased`}
+            className="min-h-screen overflow-hidden bg-white text-[#0b1d35] antialiased"
         >
 
             {/* ====================================== */}

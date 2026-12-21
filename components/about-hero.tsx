@@ -3,18 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 import gsap from "gsap";
-
-// ==========================================
-// FONT CONFIGURATION
-// ==========================================
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
 
 // ==========================================
 // GALLERY IMAGES
@@ -307,7 +296,7 @@ export default function AboutHero() {
   return (
     <section
       ref={sectionRef}
-      className={`${inter.className} relative w-full overflow-hidden bg-white py-8 antialiased md:py-12 lg:py-16`}
+      className="relative w-full overflow-hidden bg-white py-8 antialiased md:py-12 lg:py-16"
     >
       {/* ===================================== */}
       {/* ABOUT CONTENT */}
