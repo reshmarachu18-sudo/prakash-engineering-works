@@ -602,11 +602,11 @@ export default function IndustrialImageHero() {
 
                         {/* CTA BUTTONS */}
 
-                        <div className="flex w-full flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap md:items-center">
+                        <div className="grid w-full grid-cols-2 gap-3 md:flex md:flex-wrap md:items-center">
 
                             <Link
                                 href="/contact"
-                                className="inline-flex min-h-[46px] w-full items-center justify-center bg-[#0b1d35] px-5 py-3 text-center text-[14px] font-medium leading-normal tracking-normal text-white transition-colors duration-300 hover:bg-[#243c59] min-[480px]:w-auto md:min-h-[48px] md:px-6"
+                                className="inline-flex min-h-[46px] w-full min-w-0 items-center justify-center bg-[#0b1d35] px-2 py-3 text-center text-[12px] font-medium leading-normal tracking-normal text-white transition-colors duration-300 hover:bg-[#243c59] sm:px-5 sm:text-[14px] md:min-h-[48px] md:w-auto md:px-6"
                             >
 
                                 Get a Roof Estimate
@@ -615,7 +615,7 @@ export default function IndustrialImageHero() {
 
                             <Link
                                 href="/projects"
-                                className="inline-flex min-h-[46px] w-full items-center justify-center border border-[#0b1d35] bg-white px-5 py-3 text-center text-[14px] font-medium leading-normal tracking-normal text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white min-[480px]:w-auto md:min-h-[48px] md:px-6"
+                                className="inline-flex min-h-[46px] w-full min-w-0 items-center justify-center border border-[#0b1d35] bg-white px-2 py-3 text-center text-[12px] font-medium leading-normal tracking-normal text-[#0b1d35] transition-colors duration-300 hover:bg-[#0b1d35] hover:text-white sm:px-5 sm:text-[14px] md:min-h-[48px] md:w-auto md:px-6"
                             >
 
                                 View Our Projects
